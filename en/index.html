@@ -13,7 +13,7 @@
   <link rel="alternate" hreflang="it" href="https://thespinmr-docs.github.io/thespinmr-site/it/">
   <link rel="alternate" hreflang="x-default" href="https://thespinmr-docs.github.io/thespinmr-site/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="thespinMR Studio — Master MRI acquisition in realistic conditions">
+  <meta property="og:title" content="thespinMR Studio — Understand MRI by setting the parameters yourself">
   <meta property="og:description" content="The educational MRI acquisition simulator for students, radiographers and universities.">
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png">
   <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
@@ -174,12 +174,12 @@
     <section id="top" class="hero-bg relative overflow-hidden">
       <div class="grid-bg pointer-events-none absolute inset-0" aria-hidden="true"></div>
       <div class="relative mx-auto max-w-5xl px-5 pb-10 pt-16 text-center md:pt-24">
-        <span class="badge reveal">🎓 Designed by medical imaging experts</span>
+        <span class="badge reveal">🎓 Designed by an MRI specialist</span>
         <h1 class="reveal mt-6 text-4xl font-extrabold sm:text-5xl md:text-6xl">
-          Master MRI physics and acquisition <span class="gradient-text">in realistic conditions.</span>
+          Understand MRI physics and acquisition <span class="gradient-text">by setting the parameters yourself.</span>
         </h1>
         <p class="reveal mx-auto mt-6 max-w-3xl text-base text-mute sm:text-lg">
-          The reference educational simulator for imaging students, radiographers and universities.
+          An educational simulator for imaging students, radiographers and universities.
           Experiment safely with k-space, contrast and console parameters.
         </p>
         <div class="reveal mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
@@ -195,7 +195,7 @@
           <div class="demo">
             <video id="demo-video" class="demo-video" width="1280" height="720" poster="../assets/video/demo-poster.jpg"
                    autoplay muted loop playsinline preload="metadata"
-                   aria-label="Demonstration of thespinMR Studio: MRI parameters, learning challenges, 3D phantoms and oblique planes, resolution and k-space, sequence simulator and A/B comparator">
+                   aria-label="Demonstration of the MRI Parameters tab of thespinMR Studio: contrast, slice orientation, oblique planes and brain, knee and abdomen phantoms">
               <source src="../assets/video/demo.mp4" type="video/mp4">
               Your browser cannot play videos: <a href="../assets/video/demo.mp4">download the demonstration</a>.
             </video>
@@ -205,14 +205,14 @@
             </button>
           </div>
           <figcaption class="mt-4 text-center text-sm text-mute">
-            Adjust the TR, the TE or the echo train: the image and the acquisition time are recalculated instantly. Real recording of the software.
+            Adjust the TR, the TE, the orientation or the thickness, switch phantoms: the image and the acquisition time are recalculated instantly. Real recording of the MRI Parameters tab.
           </figcaption>
         </figure>
 
         <dl class="reveal mx-auto mt-12 grid max-w-3xl grid-cols-2 gap-6 text-center md:grid-cols-4">
-          <div><dt class="text-xs text-mute">Learning challenges</dt><dd class="m-0 text-2xl font-extrabold text-white">53</dd></div>
+          <div><dt class="text-xs text-mute">Learning challenges</dt><dd class="m-0 text-2xl font-extrabold text-white">59</dd></div>
           <div><dt class="text-xs text-mute">Anatomical phantoms</dt><dd class="m-0 text-2xl font-extrabold text-white">6</dd></div>
-          <div><dt class="text-xs text-mute">Sequence families</dt><dd class="m-0 text-2xl font-extrabold text-white">SE · TSE · GRE</dd></div>
+          <div><dt class="text-xs text-mute">Sequence families</dt><dd class="m-0 text-2xl font-extrabold text-white">SE · TSE · GRE · IR</dd></div>
           <div><dt class="text-xs text-mute">Image calculation</dt><dd class="m-0 text-2xl font-extrabold text-white">Live</dd></div>
         </dl>
       </div>
@@ -229,12 +229,13 @@
       <div class="mt-12 grid gap-5 md:grid-cols-3">
         <article class="card reveal p-7">
           <div class="mb-4 text-3xl" aria-hidden="true">🔬</div>
-          <h3 class="text-xl font-semibold">Real Bloch physics</h3>
+          <h3 class="text-xl font-semibold">T1 and T2 relaxation physics</h3>
           <p class="mt-3 text-sm text-mute">Images are calculated from the T1 and T2 relaxation equations and the proton density of each tissue: the contrast reacts to your settings just as it does on the machine.</p>
           <ul class="mt-5 space-y-2 text-sm">
             <li class="flex gap-2"><span class="yes">✓</span><span>T1, T2, PD and T2* weighting</span></li>
             <li class="flex gap-2"><span class="yes">✓</span><span>Acquisition time, SNR and voxel size</span></li>
-            <li class="flex gap-2"><span class="yes">✓</span><span>Spin echo, turbo spin echo and gradient echo</span></li>
+            <li class="flex gap-2"><span class="yes">✓</span><span>Spin echo, turbo spin echo, gradient echo and inversion recovery</span></li>
+            <li class="flex gap-2"><span class="yes">✓</span><span>2D and 3D acquisitions</span></li>
           </ul>
         </article>
 
@@ -256,7 +257,7 @@
           <ul class="mt-5 space-y-2 text-sm">
             <li class="flex gap-2"><span class="yes">✓</span><span>Impact coach: the effect of each parameter explained</span></li>
             <li class="flex gap-2"><span class="yes">✓</span><span>A/B comparator of two protocols</span></li>
-            <li class="flex gap-2"><span class="yes">✓</span><span>53 clinical challenges, progress and history</span></li>
+            <li class="flex gap-2"><span class="yes">✓</span><span>59 learning challenges, progress and history</span></li>
           </ul>
         </article>
       </div>
@@ -277,11 +278,14 @@
             <tbody>
               <tr><td>Brain phantom, live contrast (TR, TE)</td><td class="yes">✓</td><td class="yes">✓</td></tr>
               <tr><td>Spin echo, matrix, slice thickness, field of view, orientation</td><td class="yes">✓</td><td class="yes">✓</td></tr>
-              <tr><td>Learning challenges</td><td>10 challenges</td><td class="yes">53 challenges</td></tr>
+              <tr><td>Learning challenges</td><td>10 challenges</td><td class="yes">59 challenges</td></tr>
               <tr><td>Gradient echo (GRE / FLASH)</td><td class="no">—</td><td class="yes">✓</td></tr>
               <tr><td>Echo train, parallel acceleration, bandwidth, averages, fat saturation</td><td class="no">—</td><td class="yes">✓</td></tr>
               <tr><td>Phase encoding, oversampling, oblique slices</td><td class="no">—</td><td class="yes">✓</td></tr>
+              <tr><td>Inversion recovery (TI)</td><td class="no">—</td><td class="yes">✓</td></tr>
+              <tr><td>3D acquisition: slabs, partitions, wrap-around in the slice direction</td><td class="no">—</td><td class="yes">✓</td></tr>
               <tr><td>Knee, abdomen, pelvis and spine phantoms</td><td class="no">—</td><td class="yes">✓</td></tr>
+              <tr><td>DICOM viewer: reformatting, mouse-tilted planes, windowing</td><td class="yes">✓ (watermark)</td><td class="yes">✓</td></tr>
               <tr><td>Image export, no watermark</td><td class="no">—</td><td class="yes">✓</td></tr>
             </tbody>
           </table>
@@ -289,9 +293,10 @@
 
         <div class="reveal mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <a href="#contact" class="btn btn-primary w-full sm:w-auto" data-site="telechargement">⬇ Download the trial version</a>
-          <a href="#contact" class="btn btn-ghost w-full sm:w-auto" data-site="achat">Buy a licence</a>
+          <a href="#contact" class="btn btn-ghost w-full sm:w-auto" data-site="achat">Full licence: €39.99 incl. VAT</a>
         </div>
-        <p class="mt-4 text-center text-xs text-mute" id="note-telechargement">Windows 10 / 11 · Online licence activation, then offline use is possible.</p>
+        <p class="mt-4 text-center text-xs text-mute" id="note-telechargement">Windows 10 / 11 · Portable version, no installation: unzip the archive and run the software · Online licence activation, then offline use is possible.</p>
+        <p class="mt-1 text-center text-xs text-mute" id="note-achat">Online sales opening soon. Meanwhile, the trial version is free and complete for the brain phantom.</p>
       </div>
     </section>
 
@@ -321,6 +326,7 @@
       <h2 class="reveal text-center text-3xl font-extrabold">Frequently asked questions</h2>
       <div class="reveal mt-8">
         <details class="faq"><summary>Which systems does thespinMR Studio run on?</summary><p>The software is available for Windows 10 and 11.</p></details>
+        <details class="faq"><summary>Does the software need to be installed?</summary><p>No. thespinMR Studio is a portable version: download the archive, unzip it into the folder of your choice and run <code>thespinMR.exe</code>. Your licence and settings are kept when you update.</p></details>
         <details class="faq"><summary>Is an internet connection required?</summary><p>The licence is activated online. It is then re-checked periodically, and the software remains usable offline for 30 days. For rooms without internet, an offline licence file is available.</p></details>
         <details class="faq"><summary>Does the simulator replace a real scanner?</summary><p>No. It is a learning tool that helps you understand the effect of parameters before handling them on a machine. It replaces neither on-site training nor the manufacturer's instructions.</p></details>
         <details class="faq"><summary>Can it be used for clinical purposes?</summary><p>No. thespinMR Studio is software for educational and academic purposes only, not intended for human clinical diagnosis or therapeutic planning.</p></details>
@@ -367,10 +373,10 @@
   <script>
     /* ---------- À RENSEIGNER : liens réels (laissez vide tant qu'ils n'existent pas) ---------- */
     const SITE = {
-      telechargement: "https://github.com/thespinmr-docs/thespinmr-site/releases/latest/download/thespinMR_Studio_Setup.exe",   // installateur : dernière version publiée dans Releases (nom de fichier fixe)
-      achat:          "",   // ex. page produit Lemon Squeezy : "https://votre-boutique.lemonsqueezy.com/buy/..."
-      contact:        "",   // ex. "mailto:contact@votre-domaine.fr"
-      devis:          ""    // ex. "mailto:contact@votre-domaine.fr?subject=Devis%20%C3%A9tablissement%20thespinMR"
+      telechargement: "https://github.com/thespinmr-docs/thespinmr-site/releases/latest/download/thespinMR_Studio_portable.zip",   // version portable : archive .zip au nom fixe, publiée dans les Releases GitHub (dernière version)
+      achat:          "",   // vente pas encore ouverte (statut d'entreprise en cours). À l'ouverture : "https://buy.polar.sh/polar_cl_8nwuEFUX61SGwnJj8Ehyd1pN3FdKjcPKXS1we1ujl4A"
+      contact:        "mailto:thespinmr@gmail.com",
+      devis:          "mailto:thespinmr@gmail.com?subject=thespinMR%20institution%20quote"
     };
 
 

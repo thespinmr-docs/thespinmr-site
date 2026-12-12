@@ -23,7 +23,7 @@
     })();
   </script>
   <meta property="og:type" content="website">
-  <meta property="og:title" content="thespinMR Studio — Maîtrisez l'acquisition IRM en conditions réelles">
+  <meta property="og:title" content="thespinMR Studio — Comprendre l'IRM en réglant soi-même les paramètres">
   <meta property="og:description" content="Le simulateur pédagogique d'acquisition IRM pour les étudiants, les manipulateurs et les universités.">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
@@ -184,12 +184,12 @@
     <section id="top" class="hero-bg relative overflow-hidden">
       <div class="grid-bg pointer-events-none absolute inset-0" aria-hidden="true"></div>
       <div class="relative mx-auto max-w-5xl px-5 pb-10 pt-16 text-center md:pt-24">
-        <span class="badge reveal">🎓 Conçu par des experts en imagerie médicale</span>
+        <span class="badge reveal">🎓 Conçu par un spécialiste de l'IRM</span>
         <h1 class="reveal mt-6 text-4xl font-extrabold sm:text-5xl md:text-6xl">
-          Maîtrisez la physique et l'acquisition IRM <span class="gradient-text">en conditions réelles.</span>
+          Comprenez la physique et l'acquisition IRM <span class="gradient-text">en réglant vous-même les paramètres.</span>
         </h1>
         <p class="reveal mx-auto mt-6 max-w-3xl text-base text-mute sm:text-lg">
-          Le simulateur pédagogique de référence pour les étudiants en imagerie, manipulateurs (IFMEM) et universités.
+          Un simulateur pédagogique pour les étudiants en imagerie, les manipulateurs (IFMEM) et les universités.
           Expérimentez l'espace-K, les contrastes et les paramètres console en toute sécurité.
         </p>
         <div class="reveal mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
@@ -205,7 +205,7 @@
           <div class="demo">
             <video id="demo-video" class="demo-video" width="1280" height="720" poster="assets/video/demo-poster.jpg"
                    autoplay muted loop playsinline preload="metadata"
-                   aria-label="Démonstration du logiciel thespinMR Studio : paramètres IRM, défis pédagogiques, fantômes 3D et plans obliques, résolution et espace K, simulateur de séquences et comparateur A/B">
+                   aria-label="Démonstration de l'onglet Paramètres IRM de thespinMR Studio : contraste, orientation des coupes, plans obliques et fantômes cerveau, genou et abdomen">
               <source src="assets/video/demo.mp4" type="video/mp4">
               Votre navigateur ne lit pas les vidéos : <a href="assets/video/demo.mp4">télécharger la démonstration</a>.
             </video>
@@ -215,14 +215,14 @@
             </button>
           </div>
           <figcaption class="mt-4 text-center text-sm text-mute">
-            Réglez le TR, le TE ou le train d'échos : l'image et le temps d'acquisition se recalculent instantanément. Enregistrement réel du logiciel.
+            Réglez le TR, le TE, l'orientation ou l'épaisseur, changez de fantôme : l'image et le temps d'acquisition se recalculent instantanément. Enregistrement réel de l'onglet Paramètres IRM.
           </figcaption>
         </figure>
 
         <dl class="reveal mx-auto mt-12 grid max-w-3xl grid-cols-2 gap-6 text-center md:grid-cols-4">
-          <div><dt class="text-xs text-mute">Défis pédagogiques</dt><dd class="m-0 text-2xl font-extrabold text-white">53</dd></div>
+          <div><dt class="text-xs text-mute">Défis pédagogiques</dt><dd class="m-0 text-2xl font-extrabold text-white">59</dd></div>
           <div><dt class="text-xs text-mute">Fantômes anatomiques</dt><dd class="m-0 text-2xl font-extrabold text-white">6</dd></div>
-          <div><dt class="text-xs text-mute">Familles de séquences</dt><dd class="m-0 text-2xl font-extrabold text-white">SE · TSE · GRE</dd></div>
+          <div><dt class="text-xs text-mute">Familles de séquences</dt><dd class="m-0 text-2xl font-extrabold text-white">SE · TSE · GRE · IR</dd></div>
           <div><dt class="text-xs text-mute">Calcul de l'image</dt><dd class="m-0 text-2xl font-extrabold text-white">En direct</dd></div>
         </dl>
       </div>
@@ -239,12 +239,13 @@
       <div class="mt-12 grid gap-5 md:grid-cols-3">
         <article class="card reveal p-7">
           <div class="mb-4 text-3xl" aria-hidden="true">🔬</div>
-          <h3 class="text-xl font-semibold">Physique réelle de Bloch</h3>
+          <h3 class="text-xl font-semibold">Physique de la relaxation T1 et T2</h3>
           <p class="mt-3 text-sm text-mute">Les images sont calculées à partir des équations de relaxation T1 et T2 et de la densité de protons de chaque tissu : le contraste réagit à vos réglages comme sur la machine.</p>
           <ul class="mt-5 space-y-2 text-sm">
             <li class="flex gap-2"><span class="yes">✓</span><span>Pondérations T1, T2, DP et T2*</span></li>
             <li class="flex gap-2"><span class="yes">✓</span><span>Temps d'acquisition, SNR et taille du voxel</span></li>
-            <li class="flex gap-2"><span class="yes">✓</span><span>Spin écho, turbo spin écho et écho de gradient</span></li>
+            <li class="flex gap-2"><span class="yes">✓</span><span>Spin écho, turbo spin écho, écho de gradient et inversion-récupération</span></li>
+            <li class="flex gap-2"><span class="yes">✓</span><span>Acquisitions 2D et 3D</span></li>
           </ul>
         </article>
 
@@ -266,7 +267,7 @@
           <ul class="mt-5 space-y-2 text-sm">
             <li class="flex gap-2"><span class="yes">✓</span><span>Coach d'impact : l'effet de chaque paramètre expliqué</span></li>
             <li class="flex gap-2"><span class="yes">✓</span><span>Comparateur A/B de deux protocoles</span></li>
-            <li class="flex gap-2"><span class="yes">✓</span><span>53 défis cliniques, progression et historique</span></li>
+            <li class="flex gap-2"><span class="yes">✓</span><span>59 défis pédagogiques, progression et historique</span></li>
           </ul>
         </article>
       </div>
@@ -287,11 +288,14 @@
             <tbody>
               <tr><td>Fantôme cérébral, contraste en direct (TR, TE)</td><td class="yes">✓</td><td class="yes">✓</td></tr>
               <tr><td>Spin écho, matrice, épaisseur de coupe, champ de vue, orientation</td><td class="yes">✓</td><td class="yes">✓</td></tr>
-              <tr><td>Défis pédagogiques</td><td>10 défis</td><td class="yes">53 défis</td></tr>
+              <tr><td>Défis pédagogiques</td><td>10 défis</td><td class="yes">59 défis</td></tr>
               <tr><td>Écho de gradient (GRE / FLASH)</td><td class="no">—</td><td class="yes">✓</td></tr>
               <tr><td>Train d'échos, accélération parallèle, bande passante, accumulations, saturation de la graisse</td><td class="no">—</td><td class="yes">✓</td></tr>
               <tr><td>Codage de phase, suréchantillonnage, coupes obliques</td><td class="no">—</td><td class="yes">✓</td></tr>
+              <tr><td>Inversion-récupération (TI)</td><td class="no">—</td><td class="yes">✓</td></tr>
+              <tr><td>Acquisition 3D : blocs, partitions, repliement dans le sens des coupes</td><td class="no">—</td><td class="yes">✓</td></tr>
               <tr><td>Fantômes genou, abdomen, pelvis et rachis</td><td class="no">—</td><td class="yes">✓</td></tr>
+              <tr><td>Visionneuse DICOM : reformatage, plans inclinés à la souris, fenêtrage</td><td class="yes">✓ (filigrane)</td><td class="yes">✓</td></tr>
               <tr><td>Export d'images, sans filigrane</td><td class="no">—</td><td class="yes">✓</td></tr>
             </tbody>
           </table>
@@ -299,9 +303,10 @@
 
         <div class="reveal mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <a href="#contact" class="btn btn-primary w-full sm:w-auto" data-site="telechargement">⬇ Télécharger la version d'essai</a>
-          <a href="#contact" class="btn btn-ghost w-full sm:w-auto" data-site="achat">Acheter une licence</a>
+          <a href="#contact" class="btn btn-ghost w-full sm:w-auto" data-site="achat">Licence complète : 39,99 € TTC</a>
         </div>
-        <p class="mt-4 text-center text-xs text-mute" id="note-telechargement">Windows 10 / 11 · Activation en ligne de la licence, puis utilisation possible hors connexion.</p>
+        <p class="mt-4 text-center text-xs text-mute" id="note-telechargement">Windows 10 / 11 · Version portable, sans installation : décompressez l'archive et lancez le logiciel · Activation en ligne de la licence, puis utilisation possible hors connexion.</p>
+        <p class="mt-1 text-center text-xs text-mute" id="note-achat">Vente en ligne bientôt ouverte. En attendant, la version d'essai est gratuite et complète pour le fantôme cérébral.</p>
       </div>
     </section>
 
@@ -331,6 +336,7 @@
       <h2 class="reveal text-center text-3xl font-extrabold">Questions fréquentes</h2>
       <div class="reveal mt-8">
         <details class="faq"><summary>Sur quels systèmes fonctionne thespinMR Studio ?</summary><p>Le logiciel est disponible pour Windows 10 et 11.</p></details>
+        <details class="faq"><summary>Faut-il installer le logiciel ?</summary><p>Non. thespinMR Studio est une version portable : téléchargez l'archive, décompressez-la dans le dossier de votre choix et lancez <code>thespinMR.exe</code>. Votre licence et vos réglages sont conservés lors des mises à jour.</p></details>
         <details class="faq"><summary>Faut-il une connexion internet ?</summary><p>La licence s'active en ligne. Elle est ensuite revérifiée périodiquement, et le logiciel reste utilisable hors connexion pendant 30 jours. Pour les salles sans internet, un fichier de licence hors ligne est proposé.</p></details>
         <details class="faq"><summary>Le simulateur remplace-t-il un vrai scanner ?</summary><p>Non. C'est un outil d'apprentissage qui permet de comprendre l'effet des paramètres avant de les manipuler sur une machine. Il ne remplace ni la formation sur site ni les consignes du constructeur.</p></details>
         <details class="faq"><summary>Peut-on l'utiliser à des fins cliniques ?</summary><p>Non. thespinMR Studio est un logiciel à visée exclusivement pédagogique et académique, non destiné au diagnostic clinique humain ni à la planification thérapeutique.</p></details>
@@ -377,10 +383,10 @@
   <script>
     /* ---------- À RENSEIGNER : liens réels (laissez vide tant qu'ils n'existent pas) ---------- */
     const SITE = {
-      telechargement: "https://github.com/thespinmr-docs/thespinmr-site/releases/latest/download/thespinMR_Studio_Setup.exe",   // installateur : dernière version publiée dans Releases (nom de fichier fixe)
-      achat:          "",   // ex. page produit Lemon Squeezy : "https://votre-boutique.lemonsqueezy.com/buy/..."
-      contact:        "",   // ex. "mailto:contact@votre-domaine.fr"
-      devis:          ""    // ex. "mailto:contact@votre-domaine.fr?subject=Devis%20%C3%A9tablissement%20thespinMR"
+      telechargement: "https://github.com/thespinmr-docs/thespinmr-site/releases/latest/download/thespinMR_Studio_portable.zip",   // version portable : archive .zip au nom fixe, publiée dans les Releases GitHub (dernière version)
+      achat:          "",   // vente pas encore ouverte (statut d'entreprise en cours). À l'ouverture : "https://buy.polar.sh/polar_cl_8nwuEFUX61SGwnJj8Ehyd1pN3FdKjcPKXS1we1ujl4A"
+      contact:        "mailto:thespinmr@gmail.com",
+      devis:          "mailto:thespinmr@gmail.com?subject=Devis%20%C3%A9tablissement%20thespinMR"
     };
 
 
