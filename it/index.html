@@ -135,6 +135,24 @@
     .demo-toggle { position:absolute; right:12px; bottom:12px; width:38px; height:38px; display:grid; place-items:center; border-radius:999px; border:1px solid rgba(255,255,255,.22); background:rgba(10,10,11,.7); color:#fff; cursor:pointer; backdrop-filter:blur(6px); transition:background .2s, border-color .2s; }
     .demo-toggle:hover { border-color:var(--accent); background:rgba(0,222,140,.18); }
   </style>
+  <style>
+    /* Compte à rebours jusqu'au lancement du 02/01/2027 (masqué automatiquement ensuite) */
+    .decompte { display:none; }
+    html.avant-lancement .decompte { display:block; text-align:center; }
+    html.avant-lancement [data-site="telechargement"] { display:none !important; }
+    .decompte-cases { display:flex; justify-content:center; gap:.6rem; margin-top:.9rem; }
+    .decompte-case { text-align:center; min-width:4.4rem; padding:.6rem .4rem; border:1px solid #2A2A2E; border-radius:12px; background:rgba(255,255,255,.03); }
+    .decompte-nb { display:block; font-size:1.9rem; font-weight:800; color:#fff; font-variant-numeric:tabular-nums; line-height:1.1; }
+    .decompte-u { display:block; font-size:.72rem; color:var(--mute, #9A9AA2); text-transform:uppercase; letter-spacing:.06em; }
+    .decompte-titre { font-weight:700; color:var(--accent, #00DE8C); }
+    .decompte-suivre { margin-top:.9rem; font-size:.85rem; color:var(--mute, #9A9AA2); }
+    .decompte-suivre a { color:#fff; margin:0 .35rem; }
+  </style>
+  <script>
+    /* Avant le 02/01/2027 00:00 (heure de Paris) : compte à rebours à la place du téléchargement */
+    window.LANCEMENT = Date.UTC(2026, 11, 31, 23, 0, 0);
+    if (Date.now() < window.LANCEMENT) document.documentElement.classList.add('avant-lancement');
+  </script>
 </head>
 
 <body class="bg-ink text-soft font-sans antialiased">
@@ -182,6 +200,11 @@
           Il simulatore didattico di riferimento per studenti di diagnostica per immagini, tecnici di radiologia e università.
           Sperimenta in sicurezza lo spazio K, i contrasti e i parametri della console.
         </p>
+        <div class="decompte reveal mt-9 text-center" role="timer" aria-live="off">
+          <p class="decompte-titre">Disponibile dal 2 gennaio 2027</p>
+          <div class="decompte-cases"><div class="decompte-case"><span class="decompte-nb" data-dc="j">–</span><span class="decompte-u">giorni</span></div><div class="decompte-case"><span class="decompte-nb" data-dc="h">–</span><span class="decompte-u">ore</span></div><div class="decompte-case"><span class="decompte-nb" data-dc="m">–</span><span class="decompte-u">min</span></div><div class="decompte-case"><span class="decompte-nb" data-dc="s">–</span><span class="decompte-u">s</span></div></div>
+          <p class="decompte-suivre">Nel frattempo, seguici: <a href="https://www.youtube.com/@thespinMR" target="_blank" rel="noopener">YouTube</a> · <a href="https://www.linkedin.com/company/thespinmr/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://www.instagram.com/thespinmr/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.tiktok.com/@spinathespinmr" target="_blank" rel="noopener">TikTok</a></p>
+        </div>
         <div class="reveal mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <a href="#telecharger" class="btn btn-primary w-full sm:w-auto" data-site="telechargement">⬇ Scarica la versione di prova gratuita</a>
           <a href="#ecoles" class="btn btn-ghost w-full sm:w-auto">Offerta Campus e Istituzioni</a>
@@ -287,6 +310,11 @@
           </table>
         </div>
 
+        <div class="decompte reveal mt-8 text-center" role="timer" aria-live="off">
+          <p class="decompte-titre">Disponibile dal 2 gennaio 2027</p>
+          <div class="decompte-cases"><div class="decompte-case"><span class="decompte-nb" data-dc="j">–</span><span class="decompte-u">giorni</span></div><div class="decompte-case"><span class="decompte-nb" data-dc="h">–</span><span class="decompte-u">ore</span></div><div class="decompte-case"><span class="decompte-nb" data-dc="m">–</span><span class="decompte-u">min</span></div><div class="decompte-case"><span class="decompte-nb" data-dc="s">–</span><span class="decompte-u">s</span></div></div>
+          <p class="decompte-suivre">Nel frattempo, seguici: <a href="https://www.youtube.com/@thespinMR" target="_blank" rel="noopener">YouTube</a> · <a href="https://www.linkedin.com/company/thespinmr/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://www.instagram.com/thespinmr/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.tiktok.com/@spinathespinmr" target="_blank" rel="noopener">TikTok</a></p>
+        </div>
         <div class="reveal mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <a href="#contact" class="btn btn-primary w-full sm:w-auto" data-site="telechargement">⬇ Scarica la versione di prova</a>
           <a href="#contact" class="btn btn-ghost w-full sm:w-auto" data-site="achat">Acquista una licenza</a>
@@ -407,6 +435,20 @@
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); }
       b.addEventListener('click', function () { if (v.paused) { v.play(); } else { v.pause(); } });
       v.addEventListener('play', maj); v.addEventListener('pause', maj); maj();
+    })();
+
+    /* Compte à rebours du lancement : met à jour les cases chaque seconde, puis affiche le téléchargement */
+    (function () {
+      if (!document.documentElement.classList.contains('avant-lancement')) return;
+      function maj() {
+        var r = window.LANCEMENT - Date.now();
+        if (r <= 0) { document.documentElement.classList.remove('avant-lancement'); clearInterval(t); return; }
+        var v = { j: Math.floor(r / 86400000), h: Math.floor(r / 3600000) % 24, m: Math.floor(r / 60000) % 60, s: Math.floor(r / 1000) % 60 };
+        document.querySelectorAll('[data-dc]').forEach(function (el) {
+          var n = v[el.dataset.dc]; el.textContent = el.dataset.dc === 'j' ? n : String(n).padStart(2, '0');
+        });
+      }
+      var t = setInterval(maj, 1000); maj();
     })();
 
     /* Menu mobile */
