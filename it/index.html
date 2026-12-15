@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>thespinMR Studio — Simulatore didattico di acquisizione RM</title>
-  <meta name="description" content="thespinMR Studio: il simulatore didattico di acquisizione RM per studenti di diagnostica per immagini, tecnici di radiologia e università. Contrasti, spazio K, tempo di acquisizione e parametri della console, in totale sicurezza.">
+  <meta name="description" content="Simulatore didattico di acquisizione RM per Windows, offline, in 5 lingue: immagini calcolate, spazio k, spin echo, gradient echo, inversion recovery, 3D. Versione di prova gratuita.">
   <meta name="theme-color" content="#121212">
   <link rel="alternate" hreflang="fr" href="https://thespinmr-docs.github.io/thespinmr-site/">
   <link rel="alternate" hreflang="en" href="https://thespinmr-docs.github.io/thespinmr-site/en/">
@@ -218,7 +218,7 @@
           <a href="#telecharger" class="btn btn-primary w-full sm:w-auto" data-site="telechargement">⬇ Scarica la versione di prova gratuita</a>
           <a href="#ecoles" class="btn btn-ghost w-full sm:w-auto">Offerta Campus e Istituzioni</a>
         </div>
-        <p class="reveal mt-4 text-xs text-mute">Per Windows · Disponibile in 5 lingue · Versione di prova gratuita, senza carta di credito · Licenza completa all'acquisto</p>
+        <p class="reveal mt-4 text-xs text-mute">Per Windows · Funziona offline · Nessun account da creare · 5 lingue · Versione di prova gratuita, senza carta di credito</p>
       </div>
 
       <!-- Aperçu / maquette -->
@@ -294,6 +294,48 @@
       </div>
     </section>
 
+    <!-- ============================== POINTS FORTS ============================== -->
+    <section id="pourquoi" class="mx-auto max-w-6xl px-5 pb-20">
+      <div class="mx-auto max-w-2xl text-center">
+        <p class="eyebrow">Punti di forza</p>
+        <h2 class="mt-3 text-3xl font-extrabold sm:text-4xl">Cosa fa la differenza</h2>
+        <p class="mt-4 text-mute">Un simulatore per capire, non solo per guardare.</p>
+      </div>
+
+      <div class="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <article class="card reveal p-7">
+          <div class="mb-4 text-3xl" aria-hidden="true">🧮</div>
+          <h3 class="text-xl font-semibold">Immagini calcolate, non preregistrate</h3>
+          <p class="mt-3 text-sm text-mute">Ogni immagine viene ricalcolata dalle proprietà dei tessuti e dalle sue impostazioni: riduca il voxel, cambi il NEX o la larghezza di banda, e il rapporto segnale/rumore come l'immagine cambiano davvero.</p>
+        </article>
+        <article class="card reveal p-7">
+          <div class="mb-4 text-3xl" aria-hidden="true">🌀</div>
+          <h3 class="text-xl font-semibold">Tutte le famiglie di sequenze</h3>
+          <p class="mt-3 text-sm text-mute">Spin echo, turbo spin echo, gradient echo con angolo di flip, inversion recovery, in 2D e in 3D: le pesature T1, T2, DP e T2* si costruiscono impostazione per impostazione.</p>
+        </article>
+        <article class="card reveal p-7">
+          <div class="mb-4 text-3xl" aria-hidden="true">🔍</div>
+          <h3 class="text-xl font-semibold">L'interno della sequenza</h3>
+          <p class="mt-3 text-sm text-mute">Spazio k, cronogramma e simulatore di sequenze: si vede perché l'immagine cambia, non solo che cambia.</p>
+        </article>
+        <article class="card reveal p-7">
+          <div class="mb-4 text-3xl" aria-hidden="true">✈️</div>
+          <h3 class="text-xl font-semibold">Funziona offline</h3>
+          <p class="mt-3 text-sm text-mute">A lezione, in residenza, in tirocinio o in treno: una volta attivata la licenza, basta collegarsi ogni tanto (almeno una volta ogni 30 giorni). Le aule senza rete si attrezzano con file di licenza.</p>
+        </article>
+        <article class="card reveal p-7">
+          <div class="mb-4 text-3xl" aria-hidden="true">🔐</div>
+          <h3 class="text-xl font-semibold">I suoi dati restano sul suo computer</h3>
+          <p class="mt-3 text-sm text-mute">Nessun account da creare, nessun lavoro degli studenti salvato online: più semplice per lei e per il responsabile della protezione dei dati del suo istituto.</p>
+        </article>
+        <article class="card reveal p-7">
+          <div class="mb-4 text-3xl" aria-hidden="true">🌍</div>
+          <h3 class="text-xl font-semibold">5 lingue, prezzi pubblicati, una licenza sua</h3>
+          <p class="mt-3 text-sm text-mute">Italiano, francese, inglese, spagnolo, tedesco. Licenza annuale o perpetua, al prezzo indicato in questa pagina.</p>
+        </article>
+      </div>
+    </section>
+
     <!-- ============================== ESSAI / LICENCE ============================== -->
     <section id="telecharger" class="border-y border-white/5 bg-panel/60">
       <div class="mx-auto max-w-5xl px-5 py-20">
@@ -327,9 +369,16 @@
         </div>
         <div class="reveal mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <a href="#contact" class="btn btn-primary w-full sm:w-auto" data-site="telechargement">⬇ Scarica la versione di prova</a>
-          <a href="#contact" class="btn btn-ghost w-full sm:w-auto" data-site="achat">Acquista una licenza</a>
         </div>
         <p class="mt-4 text-center text-xs text-mute" id="note-telechargement">Windows 10 / 11 · Attivazione online della licenza, poi utilizzo possibile offline.</p>
+        <div id="tarifs" class="reveal mx-auto mt-12 max-w-3xl">
+          <h3 class="text-center text-2xl font-extrabold">Prezzi</h3>
+          <div class="mt-6 grid gap-5 sm:grid-cols-2">
+            <div class="card flex flex-col p-6 text-left"><p class="eyebrow">Studenti · privati</p><h3 class="mt-2 text-xl font-extrabold text-white">Licenza annuale</h3><p class="mt-2 text-3xl font-extrabold text-white">19,99 € <span class="text-sm font-semibold text-mute">IVA incl. / anno</span></p><ul class="mt-4 list-none space-y-1.5 p-0 text-sm text-mute"><li>✓ 12 mesi, 2 computer</li><li>✓ Tutti gli aggiornamenti per la durata della licenza</li><li>✓ Ideale durante gli studi</li><li>✓ Alla scadenza: ritorno alla versione di prova, nulla va perso</li></ul><a href="#contact" class="btn btn-primary mt-6 w-full" data-site="achat_annuelle">Scegli l'annuale</a></div>
+            <div class="card flex flex-col p-6 text-left"><p class="eyebrow">Professionisti · formatori</p><h3 class="mt-2 text-xl font-extrabold text-white">Licenza perpetua</h3><p class="mt-2 text-3xl font-extrabold text-white">49,99 € <span class="text-sm font-semibold text-mute">IVA incl., una tantum</span></p><ul class="mt-4 list-none space-y-1.5 p-0 text-sm text-mute"><li>✓ Per sempre, 2 computer</li><li>✓ Tutte le versioni 1.x incluse</li><li>✓ Sconto sulla futura versione 2</li><li>✓ Attivazione online, poi uso offline</li></ul><a href="#contact" class="btn btn-ghost mt-6 w-full" data-site="achat_perpetuelle">Scegli la perpetua</a></div>
+          </div>
+          <p class="mt-4 text-center text-xs text-mute" id="note-achat">Pagamento sicuro con Polar · Chiave di licenza inviata per e-mail · Vendita online disponibile a breve: nel frattempo la versione di prova è gratuita.</p>
+        </div>
       </div>
     </section>
 
@@ -349,7 +398,8 @@
         <ul class="reveal m-0 grid list-none gap-4 p-0">
           <li class="card flex gap-4 p-5"><span class="text-2xl" aria-hidden="true">🧾</span><div><h3 class="text-base font-semibold">Acquisto con fattura amministrativa</h3><p class="mt-1 text-sm text-mute">Preventivo, ordine di acquisto e mandato amministrativo. Fatturazione compatibile con gli appalti pubblici (Chorus Pro in Francia).</p></div></li>
           <li class="card flex gap-4 p-5"><span class="text-2xl" aria-hidden="true">🏫</span><div><h3 class="text-base font-semibold">Licenze di sede</h3><p class="mt-1 text-sm text-mute">Un numero di postazioni adatto alle tue aule di esercitazione e ai tuoi effettivi, con la possibilità di riassegnare una postazione a un altro computer.</p></div></li>
-          <li class="card flex gap-4 p-5"><span class="text-2xl" aria-hidden="true">🔒</span><div><h3 class="text-base font-semibold">Reti chiuse supportate</h3><p class="mt-1 text-sm text-mute">Per le aule senza accesso a internet, attivazione tramite un file di licenza legato a ciascuna postazione.</p></div></li>
+          <li class="card flex gap-4 p-5"><span class="text-2xl" aria-hidden="true">🔒</span><div><h3 class="text-base font-semibold">Reti chiuse supportate</h3><p class="mt-1 text-sm text-mute">Per le aule senza accesso a internet, attivazione tramite un file di licenza legato a ciascuna postazione. Nessun account studente né dato personale ospitato online.</p></div></li>
+          <li class="card flex gap-4 p-5"><span class="text-2xl" aria-hidden="true">🎓</span><div><h3 class="text-base font-semibold">Pacchetto classe</h3><p class="mt-1 text-sm text-mute">Una licenza per studente per l'anno scolastico (fino al 31 agosto), gratuita per il formatore. Fino al −50 % in base al numero di studenti.</p></div></li>
         </ul>
       </div>
     </section>
@@ -360,8 +410,11 @@
       <div class="reveal mt-8">
         <details class="faq"><summary>Su quali sistemi funziona thespinMR Studio?</summary><p>Il software è disponibile per Windows 10 e 11.</p></details>
         <details class="faq"><summary>Serve una connessione a internet?</summary><p>La licenza si attiva online. Viene poi riverificata periodicamente e il software resta utilizzabile offline per 30 giorni. Per le aule senza internet è disponibile un file di licenza offline.</p></details>
+        <details class="faq"><summary>Serve creare un account?</summary><p>No. Inserisce la sua chiave di licenza nel software ed è tutto. Impostazioni, sfide e immagini restano sul suo computer.</p></details>
         <details class="faq"><summary>Il simulatore sostituisce uno scanner reale?</summary><p>No. È uno strumento di apprendimento che permette di capire l'effetto dei parametri prima di manipolarli su una macchina. Non sostituisce né la formazione sul posto né le indicazioni del costruttore.</p></details>
         <details class="faq"><summary>Si può usare a fini clinici?</summary><p>No. thespinMR Studio è un software a scopo esclusivamente didattico e accademico, non destinato alla diagnosi clinica sull'uomo né alla pianificazione terapeutica.</p></details>
+        <details class="faq"><summary>Quale licenza scegliere?</summary><p>Durante gli studi basta la licenza annuale (19,99 € all'anno), con tutti gli aggiornamenti. Se usa il simulatore a lungo termine (formatore, tecnico), la licenza perpetua (49,99 €) copre tutte le versioni 1.x senza limiti di tempo. Gli istituti hanno il pacchetto classe, su preventivo.</p></details>
+        <details class="faq"><summary>Cosa succede alla fine della licenza annuale?</summary><p>Il software torna alla versione di prova: impostazioni e file vengono conservati. Può rinnovare in qualsiasi momento dalla finestra Licenza del software.</p></details>
       </div>
     </section>
   </main>
@@ -408,7 +461,8 @@
     /* ---------- À RENSEIGNER : liens réels (laissez vide tant qu'ils n'existent pas) ---------- */
     const SITE = {
       telechargement: "https://github.com/thespinmr-docs/thespinmr-site/releases/latest/download/thespinMR_Studio_portable.zip",   // version portable : archive .zip au nom fixe, publiée dans les Releases GitHub (dernière version)
-      achat:          "",   // vente pas encore ouverte (statut d'entreprise en cours). À l'ouverture : "https://buy.polar.sh/polar_cl_8nwuEFUX61SGwnJj8Ehyd1pN3FdKjcPKXS1we1ujl4A"
+      achat_annuelle:    "",   // vente pas encore ouverte (SIRET). À l'ouverture : lien de paiement Polar de la licence annuelle (19,99 €/an)
+      achat_perpetuelle: "",   // à l'ouverture : lien de paiement Polar de la licence perpétuelle 1.x (49,99 €)
       contact:        "mailto:thespinmr@gmail.com",
       devis:          "mailto:thespinmr@gmail.com?subject=Preventivo%20istituto%20thespinMR"
     };
