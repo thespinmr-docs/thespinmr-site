@@ -167,7 +167,8 @@
   </style>
   <script>
     /* Avant le 02/01/2027 00:00 (heure de Paris) : compte à rebours à la place du téléchargement */
-    window.LANCEMENT = Date.UTC(2026, 11, 31, 23, 0, 0);
+    window.LANCEMENT = Date.UTC(2027, 0, 1, 23, 0, 0);   // 02/01/2027 00:00 (Paris)
+    window.OUVERTURE_VENTE = Date.UTC(2027, 0, 1, 23, 0, 0);   // 02/01/2027 00:00 (Paris) : début d'activité déclaré
     if (Date.now() < window.LANCEMENT) document.documentElement.classList.add('avant-lancement');
   </script>
 </head>
@@ -391,7 +392,7 @@
             <div class="card flex flex-col p-6 text-left"><p class="eyebrow">Étudiants · particuliers</p><h3 class="mt-2 text-xl font-extrabold text-white">Licence annuelle</h3><p class="mt-2 text-3xl font-extrabold text-white">19,99 € <span class="text-sm font-semibold text-mute">TTC / an</span></p><ul class="mt-4 list-none space-y-1.5 p-0 text-sm text-mute"><li>✓ 12 mois, 2 postes</li><li>✓ Toutes les mises à jour pendant la durée de la licence</li><li>✓ Idéale pendant les études</li><li>✓ À l'échéance : retour à la version d'essai, rien n'est perdu</li></ul><a href="#contact" class="btn btn-primary mt-6 w-full" data-site="achat_annuelle">Choisir l'annuelle</a></div>
             <div class="card flex flex-col p-6 text-left"><p class="eyebrow">Professionnels · formateurs</p><h3 class="mt-2 text-xl font-extrabold text-white">Licence perpétuelle</h3><p class="mt-2 text-3xl font-extrabold text-white">49,99 € <span class="text-sm font-semibold text-mute">TTC, une fois</span></p><ul class="mt-4 list-none space-y-1.5 p-0 text-sm text-mute"><li>✓ À vie, 2 postes</li><li>✓ Toutes les versions 1.x incluses</li><li>✓ Remise sur la future version 2</li><li>✓ Activation en ligne, puis utilisation hors connexion</li></ul><a href="#contact" class="btn btn-ghost mt-6 w-full" data-site="achat_perpetuelle">Choisir la perpétuelle</a></div>
           </div>
-          <p class="mt-4 text-center text-xs text-mute" id="note-achat">Paiement sécurisé par Polar · Clé de licence envoyée par e-mail · Vente en ligne ouverte prochainement : en attendant, la version d'essai est gratuite.</p>
+          <p class="mt-4 text-center text-xs text-mute" id="note-achat">Paiement sécurisé par Polar · Clé de licence envoyée par e-mail · Vente en ligne à partir du 2 janvier 2027 ; la version d'essai est gratuite.</p>
         </div>
       </div>
     </section>
@@ -476,8 +477,8 @@
     /* ---------- À RENSEIGNER : liens réels (laissez vide tant qu'ils n'existent pas) ---------- */
     const SITE = {
       telechargement: "https://github.com/thespinmr-docs/thespinmr-site/releases/latest/download/thespinMR_Studio_portable.zip",   // version portable : archive .zip au nom fixe, publiée dans les Releases GitHub (dernière version)
-      achat_annuelle:    "",   // vente pas encore ouverte (SIRET). À l'ouverture : lien de paiement Polar de la licence annuelle (19,99 €/an)
-      achat_perpetuelle: "",   // à l'ouverture : lien de paiement Polar de la licence perpétuelle 1.x (49,99 €)
+      achat_annuelle:    "https://buy.polar.sh/polar_cl_8nwuEFUX61SGwnJj8Ehyd1pN3FdKjcPKXS1we1ujl4A",   // licence annuelle 19,99 €/an (Polar, lien créé le 17/12/2026)
+      achat_perpetuelle: "https://buy.polar.sh/polar_cl_qqIGBVLjrHvrMwQpQ2bPQFER9wGn8xnBjsZnE4RTQzA",   // licence perpétuelle 1.x 49,99 € (Polar, lien créé le 17/12/2026)
       contact:        "mailto:thespinmr@gmail.com",
       devis:          "mailto:thespinmr@gmail.com?subject=Devis%20%C3%A9tablissement%20thespinMR"
     };
@@ -493,6 +494,7 @@
     /* Applique les liens ; sans valeur, le bouton reste inactif et ramène au contact. */
     document.querySelectorAll('[data-site]').forEach(function (el) {
       var lien = SITE[el.dataset.site];
+      if (el.dataset.site.indexOf('achat_') === 0 && Date.now() < window.OUVERTURE_VENTE) { lien = ''; }   // vente fermée avant le 02/01/2027
       if (lien) {
         el.setAttribute('href', lien);
         if (/^https?:/.test(lien)) { el.setAttribute('rel', 'noopener'); }
@@ -501,6 +503,16 @@
         el.setAttribute('title', 'Bientôt disponible');
       }
     });
+    (function () {   /* ouverture de la vente le 02/01/2027 sans recharger la page */
+      var r = window.OUVERTURE_VENTE - Date.now();
+      if (r <= 0 || r > 2147483647) return;
+      setTimeout(function () {
+        document.querySelectorAll('[data-site^="achat_"]').forEach(function (el) {
+          el.setAttribute('href', SITE[el.dataset.site]); el.setAttribute('rel', 'noopener');
+          el.removeAttribute('data-pending'); el.removeAttribute('title');
+        });
+      }, r);
+    })();
 
     /* Vidéo de démonstration : pause manuelle ; pas de lecture automatique si l'utilisateur préfère moins d'animations */
     (function () {
